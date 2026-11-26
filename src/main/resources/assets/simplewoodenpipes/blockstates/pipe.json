@@ -6,140 +6,139 @@
       }
     },
     {
-      "when": {
-        "straight": "false"
-      },
       "apply": {
         "model": "simplewoodenpipes:pipe_middle",
         "uvlock": false
+      },
+      "when": {
+        "straight": "false"
       }
     },
     {
-      "when": {
-        "straight": "true"
-      },
       "apply": {
         "model": "simplewoodenpipes:pipe_straight",
         "uvlock": false
+      },
+      "when": {
+        "straight": "true"
       }
     },
     {
+      "apply": {
+        "model": "simplewoodenpipes:pipe_side",
+        "uvlock": false
+      },
       "when": {
         "north": "true"
-      },
-      "apply": {
-        "model": "simplewoodenpipes:pipe_side",
-        "uvlock": false
       }
     },
     {
+      "apply": {
+        "model": "simplewoodenpipes:pipe_side",
+        "uvlock": false,
+        "y": 90
+      },
       "when": {
         "east": "true"
-      },
-      "apply": {
-        "model": "simplewoodenpipes:pipe_side",
-        "y": 90,
-        "uvlock": false
       }
     },
     {
+      "apply": {
+        "model": "simplewoodenpipes:pipe_side",
+        "uvlock": false,
+        "y": 180
+      },
       "when": {
         "south": "true"
-      },
-      "apply": {
-        "model": "simplewoodenpipes:pipe_side",
-        "y": 180,
-        "uvlock": false
       }
     },
     {
+      "apply": {
+        "model": "simplewoodenpipes:pipe_side",
+        "uvlock": false,
+        "y": 270
+      },
       "when": {
         "west": "true"
-      },
-      "apply": {
-        "model": "simplewoodenpipes:pipe_side",
-        "y": 270,
-        "uvlock": false
       }
     },
     {
+      "apply": {
+        "model": "simplewoodenpipes:pipe_side",
+        "uvlock": false,
+        "x": -90
+      },
       "when": {
         "up": "true"
-      },
-      "apply": {
-        "model": "simplewoodenpipes:pipe_side",
-        "x": -90,
-        "uvlock": false
       }
     },
     {
+      "apply": {
+        "model": "simplewoodenpipes:pipe_side",
+        "uvlock": false,
+        "x": 90
+      },
       "when": {
         "down": "true"
-      },
-      "apply": {
-        "model": "simplewoodenpipes:pipe_side",
-        "x": 90,
-        "uvlock": false
       }
     },
-
     {
+      "apply": {
+        "model": "simplewoodenpipes:pipe_extraction",
+        "uvlock": false
+      },
       "when": {
         "extract_north": "true"
-      },
-      "apply": {
-        "model": "simplewoodenpipes:pipe_extraction",
-        "uvlock": false
       }
     },
     {
+      "apply": {
+        "model": "simplewoodenpipes:pipe_extraction",
+        "uvlock": false,
+        "y": 90
+      },
       "when": {
         "extract_east": "true"
-      },
-      "apply": {
-        "model": "simplewoodenpipes:pipe_extraction",
-        "y": 90,
-        "uvlock": false
       }
     },
     {
+      "apply": {
+        "model": "simplewoodenpipes:pipe_extraction",
+        "uvlock": false,
+        "y": 180
+      },
       "when": {
         "extract_south": "true"
-      },
-      "apply": {
-        "model": "simplewoodenpipes:pipe_extraction",
-        "y": 180,
-        "uvlock": false
       }
     },
     {
+      "apply": {
+        "model": "simplewoodenpipes:pipe_extraction",
+        "uvlock": false,
+        "y": 270
+      },
       "when": {
         "extract_west": "true"
-      },
-      "apply": {
-        "model": "simplewoodenpipes:pipe_extraction",
-        "y": 270,
-        "uvlock": false
       }
     },
     {
+      "apply": {
+        "model": "simplewoodenpipes:pipe_extraction",
+        "uvlock": false,
+        "x": -90
+      },
       "when": {
         "extract_up": "true"
-      },
-      "apply": {
-        "model": "simplewoodenpipes:pipe_extraction",
-        "x": -90,
-        "uvlock": false
       }
     },
     {
-      "when": {
-        "extract_down": "true"
-      },
       "apply": {
         "model": "simplewoodenpipes:pipe_extraction",
-        "x": 90,
-        "uvlock": false
+        "uvlock": false,
+        "x": 90
+      },
+      "when": {
+        "extract_down": "true"
       }
     }
   ]

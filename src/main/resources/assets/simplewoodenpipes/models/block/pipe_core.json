@@ -1,22 +1,78 @@
 {
-	"credit": "Made with Blockbench",
-	"textures": {
-		"main": "minecraft:blocks/planks_oak",
-		"particle": "minecraft:blocks/planks_oak"
-	},
-	"elements": [
-		{
-			"name": "mid_cube",
-			"from": [6, 6, 6],
-			"to": [10, 10, 10],
-			"faces": {
-				"north": {"uv": [6, 6, 10, 10], "texture": "#main"},
-				"east": {"uv": [6, 6, 10, 10], "texture": "#main"},
-				"south": {"uv": [6, 6, 10, 10], "texture": "#main"},
-				"west": {"uv": [6, 6, 10, 10], "texture": "#main"},
-				"up": {"uv": [6, 6, 10, 10], "texture": "#main"},
-				"down": {"uv": [6, 6, 10, 10], "texture": "#main"}
-			}
-		}
-	]
+  "credit": "Made with Blockbench",
+  "elements": [
+    {
+      "faces": {
+        "down": {
+          "texture": "#main",
+          "uv": [
+            6,
+            6,
+            10,
+            10
+          ]
+        },
+        "east": {
+          "texture": "#main",
+          "uv": [
+            6,
+            6,
+            10,
+            10
+          ]
+        },
+        "north": {
+          "texture": "#main",
+          "uv": [
+            6,
+            6,
+            10,
+            10
+          ]
+        },
+        "south": {
+          "texture": "#main",
+          "uv": [
+            6,
+            6,
+            10,
+            10
+          ]
+        },
+        "up": {
+          "texture": "#main",
+          "uv": [
+            6,
+            6,
+            10,
+            10
+          ]
+        },
+        "west": {
+          "texture": "#main",
+          "uv": [
+            6,
+            6,
+            10,
+            10
+          ]
+        }
+      },
+      "from": [
+        6,
+        6,
+        6
+      ],
+      "name": "mid_cube",
+      "to": [
+        10,
+        10,
+        10
+      ]
+    }
+  ],
+  "textures": {
+    "main": "minecraft:blocks/planks_oak",
+    "particle": "minecraft:blocks/planks_oak"
+  }
 }

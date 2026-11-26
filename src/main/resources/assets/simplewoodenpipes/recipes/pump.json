@@ -1,18 +1,12 @@
 {
-  "type": "minecraft:crafting_shaped",
-  "pattern": [
-    "aba",
-    "cdc",
-    "aba"
-  ],
   "key": {
     "a": {
-      "type": "forge:ore_dict",
-      "ore": "ingotIron"
+      "ore": "ingotIron",
+      "type": "forge:ore_dict"
     },
     "b": {
-      "type": "forge:ore_dict",
-      "ore": "dustRedstone"
+      "ore": "dustRedstone",
+      "type": "forge:ore_dict"
     },
     "c": {
       "item": "minecraft:piston"
@@ -21,7 +15,13 @@
       "item": "minecraft:bucket"
     }
   },
+  "pattern": [
+    "aba",
+    "cdc",
+    "aba"
+  ],
   "result": {
     "item": "simplewoodenpipes:pump"
-  }
+  },
+  "type": "minecraft:crafting_shaped"
 }

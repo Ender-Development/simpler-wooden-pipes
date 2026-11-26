@@ -1,10 +1,10 @@
 {
-  "variants":{
-    "connected=true": {
-      "model": "simplewoodenpipes:pump"
-    },
+  "variants": {
     "connected=false": {
       "model": "simplewoodenpipes:pump_unconnected"
+    },
+    "connected=true": {
+      "model": "simplewoodenpipes:pump"
     },
     "inventory": {
       "model": "simplewoodenpipes:pump"
