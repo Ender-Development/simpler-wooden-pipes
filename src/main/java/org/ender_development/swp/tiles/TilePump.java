@@ -6,7 +6,6 @@ package org.ender_development.swp.tiles;
 
 import javax.annotation.Nonnull;
 import javax.annotation.Nullable;
-
 import net.minecraft.block.BlockStaticLiquid;
 import net.minecraft.block.material.Material;
 import net.minecraft.block.state.IBlockState;
@@ -34,20 +33,24 @@ public class TilePump extends PersistantSyncableTileEntity implements ITickable,
         if (this.getWorld().isRemote || world.isBlockPowered(pos)) {
             return;
         }
-        pumpWorld();
-        if (!SWPConfig.enablePipeExtraction) {
+        if (SWPConfig.enablePumpWorldInteraction) {
+            pumpWorld();
+        }
+        if (!SWPConfig.enablePipeExtraction || !SWPConfig.enablePumpWorldInteraction) {
             pumpTile();
         }
 
-        if (this.amount > 0) {
-            BlockPos offsetPos = this.getPos().offset(EnumFacing.UP);
-            TileEntity tileEntity = this.getWorld().getTileEntity(offsetPos);
-            if (tileEntity instanceof TilePipe && tileEntity.hasCapability(CapabilityFluidHandler.FLUID_HANDLER_CAPABILITY, EnumFacing.DOWN)) {
-                IFluidHandler fluidHandler = tileEntity.getCapability(CapabilityFluidHandler.FLUID_HANDLER_CAPABILITY, EnumFacing.DOWN);
-                if (fluidHandler != null) {
-                    this.amount -= fluidHandler.fill(new FluidStack(FluidRegistry.WATER, Math.min(SWPConfig.transferRate, this.amount)), true);
-                }
+        if (this.amount <= 0) {
+            return;
+        }
+        BlockPos offsetPos = this.getPos().offset(EnumFacing.UP);
+        TileEntity tileEntity = this.getWorld().getTileEntity(offsetPos);
+        if (tileEntity instanceof TilePipe && tileEntity.hasCapability(CapabilityFluidHandler.FLUID_HANDLER_CAPABILITY, EnumFacing.DOWN)) {
+            IFluidHandler fluidHandler = tileEntity.getCapability(CapabilityFluidHandler.FLUID_HANDLER_CAPABILITY, EnumFacing.DOWN);
+            if (fluidHandler == null) {
+                return;
             }
+            this.amount -= fluidHandler.fill(new FluidStack(FluidRegistry.WATER, Math.min(SWPConfig.transferRate, this.amount)), true);
         }
     }
 
@@ -120,8 +123,7 @@ public class TilePump extends PersistantSyncableTileEntity implements ITickable,
         return capability == CapabilityFluidHandler.FLUID_HANDLER_CAPABILITY && (facing == null || facing == EnumFacing.UP);
     }
 
-    @Nullable
-    public <T> @Override T getCapability(@Nonnull Capability<T> capability, @Nullable EnumFacing facing) {
+    @Nullable public <T> @Override T getCapability(@Nonnull Capability<T> capability, @Nullable EnumFacing facing) {
         if (capability == CapabilityFluidHandler.FLUID_HANDLER_CAPABILITY && (facing == null || facing == EnumFacing.UP)) {
             return (T) this;
         }
@@ -131,7 +133,7 @@ public class TilePump extends PersistantSyncableTileEntity implements ITickable,
 
     @Override
     public IFluidTankProperties[] getTankProperties() {
-        return new IFluidTankProperties[]{new FluidTankProperties(this.getFluidStack(), SWPConfig.internalVolume)};
+        return new IFluidTankProperties[] {new FluidTankProperties(this.getFluidStack(), SWPConfig.internalVolume)};
     }
 
     private void fillInternal(int amount) {
@@ -145,8 +147,7 @@ public class TilePump extends PersistantSyncableTileEntity implements ITickable,
         return 0;
     }
 
-    @Nullable
-    public @Override FluidStack drain(FluidStack resource, boolean doDrain) {
+    @Nullable public @Override FluidStack drain(FluidStack resource, boolean doDrain) {
         if (resource == null || resource.amount <= 0 || resource.getFluid() != FluidRegistry.WATER) {
             return null;
         }
@@ -154,8 +155,7 @@ public class TilePump extends PersistantSyncableTileEntity implements ITickable,
         return this.drain(resource.amount, doDrain);
     }
 
-    @Nullable
-    public @Override FluidStack drain(int maxDrain, boolean doDrain) {
+    @Nullable public @Override FluidStack drain(int maxDrain, boolean doDrain) {
         if (maxDrain <= 0) {
             return null;
         }
