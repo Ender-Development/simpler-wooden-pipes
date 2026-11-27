@@ -45,7 +45,7 @@ public class BlockBase extends Block {
     @Override
     @SideOnly(Side.CLIENT)
     public void randomDisplayTick(@NotNull IBlockState stateIn, @NotNull World worldIn, @NotNull BlockPos pos, @NotNull Random rand) {
-        if (worldIn.isBlockPowered(pos)) {
+        if (worldIn.isBlockPowered(pos) && rand.nextInt(4) == 3) {
             ((BlockRedstoneOre) Blocks.REDSTONE_ORE).spawnParticles(worldIn, pos);
         }
     }
