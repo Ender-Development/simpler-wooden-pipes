@@ -26,6 +26,8 @@ public class SWPConfig {
     public static String pipeExtractionItem = "minecraft:piston";
     @Config.Comment("Can pipes have an extraction mode? If false pumps get the ability to extract from tanks and you can no longer apply the pipe-extraction-item to pipes.")
     public static boolean enablePipeExtraction = true;
+    @Config.Comment("Should Pumps generate infinite water, when the water block below is adjacent to at least 2 other source blocks?")
+    public static boolean enableWaterGeneration = true;
     @Config.Comment("Should Pipes connect to variations of the same block variant (allow all wood variants to connect to each other for example)")
     public static boolean variantInterconnection = true;
     @Config.RequiresMcRestart

@@ -6,6 +6,7 @@ package org.ender_development.swp.tiles;
 
 import javax.annotation.Nonnull;
 import javax.annotation.Nullable;
+
 import net.minecraft.block.BlockStaticLiquid;
 import net.minecraft.block.material.Material;
 import net.minecraft.block.state.IBlockState;
@@ -75,6 +76,14 @@ public class TilePump extends PersistantSyncableTileEntity implements ITickable,
             return;
         }
 
+        if (!SWPConfig.enableWaterGeneration) {
+            if (SWPConfig.internalVolume - this.amount >= 1000) {
+                world.setBlockToAir(below);
+                this.fillInternal(1000);
+            }
+            return;
+        }
+
         int waterSources = 0;
         for (EnumFacing direction : EnumFacing.HORIZONTALS) {
             if (this.isStaticWater(below.offset(direction))) {
@@ -111,7 +120,8 @@ public class TilePump extends PersistantSyncableTileEntity implements ITickable,
         return capability == CapabilityFluidHandler.FLUID_HANDLER_CAPABILITY && (facing == null || facing == EnumFacing.UP);
     }
 
-    @Nullable public <T> @Override T getCapability(@Nonnull Capability<T> capability, @Nullable EnumFacing facing) {
+    @Nullable
+    public <T> @Override T getCapability(@Nonnull Capability<T> capability, @Nullable EnumFacing facing) {
         if (capability == CapabilityFluidHandler.FLUID_HANDLER_CAPABILITY && (facing == null || facing == EnumFacing.UP)) {
             return (T) this;
         }
@@ -121,7 +131,7 @@ public class TilePump extends PersistantSyncableTileEntity implements ITickable,
 
     @Override
     public IFluidTankProperties[] getTankProperties() {
-        return new IFluidTankProperties[] {new FluidTankProperties(this.getFluidStack(), SWPConfig.internalVolume)};
+        return new IFluidTankProperties[]{new FluidTankProperties(this.getFluidStack(), SWPConfig.internalVolume)};
     }
 
     private void fillInternal(int amount) {
@@ -135,7 +145,8 @@ public class TilePump extends PersistantSyncableTileEntity implements ITickable,
         return 0;
     }
 
-    @Nullable public @Override FluidStack drain(FluidStack resource, boolean doDrain) {
+    @Nullable
+    public @Override FluidStack drain(FluidStack resource, boolean doDrain) {
         if (resource == null || resource.amount <= 0 || resource.getFluid() != FluidRegistry.WATER) {
             return null;
         }
@@ -143,7 +154,8 @@ public class TilePump extends PersistantSyncableTileEntity implements ITickable,
         return this.drain(resource.amount, doDrain);
     }
 
-    @Nullable public @Override FluidStack drain(int maxDrain, boolean doDrain) {
+    @Nullable
+    public @Override FluidStack drain(int maxDrain, boolean doDrain) {
         if (maxDrain <= 0) {
             return null;
         }
