@@ -45,7 +45,7 @@ public class TilePump extends PersistantSyncableTileEntity implements ITickable,
         }
         BlockPos offsetPos = this.getPos().offset(EnumFacing.UP);
         TileEntity tileEntity = this.getWorld().getTileEntity(offsetPos);
-        if (tileEntity instanceof TilePipe && tileEntity.hasCapability(CapabilityFluidHandler.FLUID_HANDLER_CAPABILITY, EnumFacing.DOWN)) {
+        if (tileEntity != null && tileEntity.hasCapability(CapabilityFluidHandler.FLUID_HANDLER_CAPABILITY, EnumFacing.DOWN)) {
             IFluidHandler fluidHandler = tileEntity.getCapability(CapabilityFluidHandler.FLUID_HANDLER_CAPABILITY, EnumFacing.DOWN);
             if (fluidHandler == null) {
                 return;
