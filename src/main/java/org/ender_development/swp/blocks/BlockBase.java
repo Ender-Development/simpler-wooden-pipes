@@ -7,6 +7,7 @@ package org.ender_development.swp.blocks;
 import java.util.Random;
 import net.minecraft.block.Block;
 import net.minecraft.block.BlockRedstoneOre;
+import net.minecraft.block.material.EnumPushReaction;
 import net.minecraft.block.material.MapColor;
 import net.minecraft.block.material.Material;
 import net.minecraft.block.state.IBlockState;
@@ -34,6 +35,11 @@ public class BlockBase extends Block {
     @Override
     public boolean canConnectRedstone(@NotNull IBlockState state, @NotNull IBlockAccess world, @NotNull BlockPos pos, @Nullable EnumFacing side) {
         return side != null;
+    }
+
+    @Override
+    public @NotNull EnumPushReaction getPushReaction(@NotNull IBlockState state) {
+        return EnumPushReaction.DESTROY;
     }
 
     @Override
