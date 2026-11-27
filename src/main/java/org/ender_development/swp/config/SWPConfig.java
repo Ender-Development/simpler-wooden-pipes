@@ -24,6 +24,8 @@ public class SWPConfig {
     public static boolean addRecipes = true;
     @Config.Comment("Item used to upgrade a pipe to extract mode. Format: <mod>:<block>:<meta>")
     public static String pipeExtractionItem = "minecraft:piston";
+    @Config.Comment("Can pipes have an extraction mode? If false pumps get the ability to extract from tanks and you can no longer apply the pipe-extraction-item to pipes.")
+    public static boolean enablePipeExtraction = true;
     @Config.Comment("Should Pipes connect to variations of the same block variant (allow all wood variants to connect to each other for example)")
     public static boolean variantInterconnection = true;
     @Config.RequiresMcRestart

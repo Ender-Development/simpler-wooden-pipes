@@ -33,7 +33,43 @@ public class TilePump extends PersistantSyncableTileEntity implements ITickable,
         if (this.getWorld().isRemote || world.isBlockPowered(pos)) {
             return;
         }
+        pumpWorld();
+        if (!SWPConfig.enablePipeExtraction) {
+            pumpTile();
+        }
 
+        if (this.amount > 0) {
+            BlockPos offsetPos = this.getPos().offset(EnumFacing.UP);
+            TileEntity tileEntity = this.getWorld().getTileEntity(offsetPos);
+            if (tileEntity instanceof TilePipe && tileEntity.hasCapability(CapabilityFluidHandler.FLUID_HANDLER_CAPABILITY, EnumFacing.DOWN)) {
+                IFluidHandler fluidHandler = tileEntity.getCapability(CapabilityFluidHandler.FLUID_HANDLER_CAPABILITY, EnumFacing.DOWN);
+                if (fluidHandler != null) {
+                    this.amount -= fluidHandler.fill(new FluidStack(FluidRegistry.WATER, Math.min(SWPConfig.transferRate, this.amount)), true);
+                }
+            }
+        }
+    }
+
+    private void pumpTile() {
+        TileEntity tileEntity = world.getTileEntity(pos.down());
+        if (tileEntity == null || !tileEntity.hasCapability(CapabilityFluidHandler.FLUID_HANDLER_CAPABILITY, EnumFacing.UP)) {
+            return;
+        }
+        IFluidHandler fluidHandler = tileEntity.getCapability(CapabilityFluidHandler.FLUID_HANDLER_CAPABILITY, EnumFacing.UP);
+        FluidStack water = new FluidStack(FluidRegistry.WATER, Math.min(SWPConfig.pumpRate, SWPConfig.internalVolume - this.amount));
+        if (fluidHandler == null) {
+            return;
+        }
+        FluidStack drained = fluidHandler.drain(water, false);
+        if (drained == null || drained.amount == 0 || drained.getFluid() != FluidRegistry.WATER) {
+            return;
+        }
+        fluidHandler.drain(water, true);
+        this.amount += drained.amount;
+        this.triggerUpdate();
+    }
+
+    private void pumpWorld() {
         BlockPos below = this.getPos().down();
         if (!this.isStaticWater(below)) {
             return;
@@ -55,17 +91,6 @@ public class TilePump extends PersistantSyncableTileEntity implements ITickable,
         }
 
         this.fillInternal(SWPConfig.pumpRate);
-
-        if (this.amount > 0) {
-            BlockPos offsetPos = this.getPos().offset(EnumFacing.UP);
-            TileEntity tileEntity = this.getWorld().getTileEntity(offsetPos);
-            if (tileEntity != null && tileEntity.hasCapability(CapabilityFluidHandler.FLUID_HANDLER_CAPABILITY, EnumFacing.DOWN)) {
-                IFluidHandler fluidHandler = tileEntity.getCapability(CapabilityFluidHandler.FLUID_HANDLER_CAPABILITY, EnumFacing.DOWN);
-                if (fluidHandler != null) {
-                    this.amount -= fluidHandler.fill(new FluidStack(FluidRegistry.WATER, Math.min(SWPConfig.transferRate, this.amount)), true);
-                }
-            }
-        }
     }
 
     private boolean isStaticWater(BlockPos pos) {

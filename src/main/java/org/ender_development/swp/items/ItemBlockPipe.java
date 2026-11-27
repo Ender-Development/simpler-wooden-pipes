@@ -7,6 +7,7 @@ package org.ender_development.swp.items;
 import java.util.List;
 import javax.annotation.Nonnull;
 import javax.annotation.Nullable;
+
 import net.minecraft.client.resources.I18n;
 import net.minecraft.client.util.ITooltipFlag;
 import net.minecraft.creativetab.CreativeTabs;
@@ -47,7 +48,9 @@ public class ItemBlockPipe extends ItemBlockWoodenVariation {
             tooltip.add(TextFormatting.RED + I18n.format("simplewoodenpipes.tooltip.pipe.low_temp_only") + TextFormatting.RESET);
         }
 
-        ItemStack extractUpgrade = BlockPipe.getExtractionUpgrade();
-        tooltip.add(I18n.format("simplewoodenpipes.tooltip.pipe.add_upgrade", TextFormatting.GREEN + extractUpgrade.getDisplayName() + TextFormatting.GRAY));
+        if (SWPConfig.enablePipeExtraction) {
+            ItemStack extractUpgrade = BlockPipe.getExtractionUpgrade();
+            tooltip.add(I18n.format("simplewoodenpipes.tooltip.pipe.add_upgrade", TextFormatting.GREEN + extractUpgrade.getDisplayName() + TextFormatting.GRAY));
+        }
     }
 }

@@ -228,11 +228,11 @@ public class TilePipe extends PersistantSyncableTileEntity implements ITickable,
     }
 
     public boolean isExtractionEnabled() {
-        return this.extraction;
+        return this.extraction && SWPConfig.enablePipeExtraction;
     }
 
     public void setExtractionEnabled(boolean extraction) {
-        this.extraction = extraction;
+        this.extraction = extraction && SWPConfig.enablePipeExtraction;
         this.triggerUpdate();
     }
 

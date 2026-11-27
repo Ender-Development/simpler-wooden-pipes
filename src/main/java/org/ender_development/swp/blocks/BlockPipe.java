@@ -211,7 +211,7 @@ public class BlockPipe extends BlockWoodenVariation {
 
         ItemStack extractUpgrade = BlockPipe.getExtractionUpgrade();
 
-        if (BlockPipe.areItemStacksEqual(playerIn.getHeldItem(hand), extractUpgrade) || playerIn.isSneaking()) {
+        if ((BlockPipe.areItemStacksEqual(playerIn.getHeldItem(hand), extractUpgrade) || playerIn.isSneaking()) && SWPConfig.enablePipeExtraction) {
             return this.handleExtractUpgradeActivate(playerIn, hand, pipe);
         }
 
