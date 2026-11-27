@@ -1,8 +1,11 @@
+/*
+ * Copyright (c) 2019-2026 Ender-Development.org
+ * SPDX-License-Identifier: GPL-3.0-only
+ */
 package org.ender_development.swp.tiles;
 
 import javax.annotation.Nonnull;
 import javax.annotation.Nullable;
-
 import net.minecraft.block.BlockStaticLiquid;
 import net.minecraft.block.material.Material;
 import net.minecraft.block.state.IBlockState;
@@ -19,16 +22,18 @@ import net.minecraftforge.fluids.capability.CapabilityFluidHandler;
 import net.minecraftforge.fluids.capability.FluidTankProperties;
 import net.minecraftforge.fluids.capability.IFluidHandler;
 import net.minecraftforge.fluids.capability.IFluidTankProperties;
-
 import org.ender_development.swp.blocks.BlockWoodenVariation;
 import org.ender_development.swp.config.SWPConfig;
 
 public class TilePump extends PersistantSyncableTileEntity implements ITickable, IFluidHandler, WoodenVariationProvider {
-
     private int amount;
 
     @Override
     public void update() {
+        if (this.getWorld().isRemote || world.isBlockPowered(pos)) {
+            return;
+        }
+
         BlockPos below = this.getPos().down();
         if (!this.isStaticWater(below)) {
             return;
@@ -36,8 +41,9 @@ public class TilePump extends PersistantSyncableTileEntity implements ITickable,
 
         int waterSources = 0;
         for (EnumFacing direction : EnumFacing.HORIZONTALS) {
-            if (this.isStaticWater(below.offset(direction)))
+            if (this.isStaticWater(below.offset(direction))) {
                 waterSources++;
+            }
 
             if (waterSources >= 2) {
                 break;
@@ -80,10 +86,7 @@ public class TilePump extends PersistantSyncableTileEntity implements ITickable,
         return capability == CapabilityFluidHandler.FLUID_HANDLER_CAPABILITY && (facing == null || facing == EnumFacing.UP);
     }
 
-    @Nullable
-    @Override
-    @SuppressWarnings("unchecked")
-    public <T> T getCapability(@Nonnull Capability<T> capability, @Nullable EnumFacing facing) {
+    @Nullable public <T> @Override T getCapability(@Nonnull Capability<T> capability, @Nullable EnumFacing facing) {
         if (capability == CapabilityFluidHandler.FLUID_HANDLER_CAPABILITY && (facing == null || facing == EnumFacing.UP)) {
             return (T) this;
         }
@@ -93,7 +96,7 @@ public class TilePump extends PersistantSyncableTileEntity implements ITickable,
 
     @Override
     public IFluidTankProperties[] getTankProperties() {
-        return new IFluidTankProperties[]{new FluidTankProperties(this.getFluidStack(), SWPConfig.internalVolume)};
+        return new IFluidTankProperties[] {new FluidTankProperties(this.getFluidStack(), SWPConfig.internalVolume)};
     }
 
     private void fillInternal(int amount) {
@@ -107,9 +110,7 @@ public class TilePump extends PersistantSyncableTileEntity implements ITickable,
         return 0;
     }
 
-    @Nullable
-    @Override
-    public FluidStack drain(FluidStack resource, boolean doDrain) {
+    @Nullable public @Override FluidStack drain(FluidStack resource, boolean doDrain) {
         if (resource == null || resource.amount <= 0 || resource.getFluid() != FluidRegistry.WATER) {
             return null;
         }
@@ -117,9 +118,7 @@ public class TilePump extends PersistantSyncableTileEntity implements ITickable,
         return this.drain(resource.amount, doDrain);
     }
 
-    @Nullable
-    @Override
-    public FluidStack drain(int maxDrain, boolean doDrain) {
+    @Nullable public @Override FluidStack drain(int maxDrain, boolean doDrain) {
         if (maxDrain <= 0) {
             return null;
         }
@@ -159,5 +158,4 @@ public class TilePump extends PersistantSyncableTileEntity implements ITickable,
         String texture = this.getTileData().getString("Texture");
         return state.withProperty(BlockWoodenVariation.TEXTURE, texture.isEmpty() ? "minecraft:blocks/planks_oak" : texture);
     }
-
 }

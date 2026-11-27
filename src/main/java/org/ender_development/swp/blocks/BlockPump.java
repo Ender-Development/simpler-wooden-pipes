@@ -1,8 +1,11 @@
+/*
+ * Copyright (c) 2019-2026 Ender-Development.org
+ * SPDX-License-Identifier: GPL-3.0-only
+ */
 package org.ender_development.swp.blocks;
 
 import java.util.List;
 import javax.annotation.Nullable;
-
 import net.minecraft.block.Block;
 import net.minecraft.block.SoundType;
 import net.minecraft.block.material.MapColor;
@@ -22,13 +25,10 @@ import net.minecraft.world.World;
 import net.minecraftforge.common.property.ExtendedBlockState;
 import net.minecraftforge.common.property.IUnlistedProperty;
 import net.minecraftforge.fluids.capability.CapabilityFluidHandler;
-
 import org.ender_development.swp.tiles.TilePump;
 
 public class BlockPump extends BlockWoodenVariation {
-
     public static final PropertyBool CONNECTED = PropertyBool.create("connected");
-
     public static final AxisAlignedBB BB = new AxisAlignedBB(0.0625, 0, 0.0625, 0.9375, 0.3125, 0.9375);
     public static final AxisAlignedBB PIPE_BB = new AxisAlignedBB(0.3125, 0.3125, 0.3125, 0.6875, 1, 0.6875);
 
@@ -46,9 +46,7 @@ public class BlockPump extends BlockWoodenVariation {
         return true;
     }
 
-    @Nullable
-    @Override
-    public TileEntity createTileEntity(World world, IBlockState state) {
+    @Nullable public @Override TileEntity createTileEntity(World world, IBlockState state) {
         return new TilePump();
     }
 
@@ -70,8 +68,9 @@ public class BlockPump extends BlockWoodenVariation {
 
         Block.addCollisionBoxToList(pos, entityBox, collidingBoxes, BB);
 
-        if (state.getValue(CONNECTED))
+        if (state.getValue(CONNECTED)) {
             Block.addCollisionBoxToList(pos, entityBox, collidingBoxes, PIPE_BB);
+        }
     }
 
     @Override
@@ -80,15 +79,16 @@ public class BlockPump extends BlockWoodenVariation {
 
         AxisAlignedBB boundingBox = BB;
 
-        if (state.getValue(CONNECTED))
+        if (state.getValue(CONNECTED)) {
             boundingBox = boundingBox.union(PIPE_BB);
+        }
 
         return boundingBox;
     }
 
     @Override
     protected BlockStateContainer createBlockState() {
-        return new ExtendedBlockState(this, new IProperty[]{ CONNECTED }, new IUnlistedProperty[]{ BlockWoodenVariation.TEXTURE });
+        return new ExtendedBlockState(this, new IProperty[] {CONNECTED}, new IUnlistedProperty[] {BlockWoodenVariation.TEXTURE});
     }
 
     public boolean canConnectTo(IBlockAccess world, BlockPos pipePos, EnumFacing direction) {

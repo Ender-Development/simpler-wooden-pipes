@@ -1,8 +1,12 @@
+/*
+ * Copyright (c) 2019-2026 Ender-Development.org
+ * SPDX-License-Identifier: GPL-3.0-only
+ */
 package org.ender_development.swp.tiles;
 
+import java.util.ArrayList;
 import javax.annotation.Nonnull;
 import javax.annotation.Nullable;
-
 import net.minecraft.block.Block;
 import net.minecraft.init.Blocks;
 import net.minecraft.item.ItemStack;
@@ -18,30 +22,23 @@ import net.minecraftforge.fluids.FluidStack;
 import net.minecraftforge.fluids.FluidTank;
 import net.minecraftforge.fluids.capability.CapabilityFluidHandler;
 import net.minecraftforge.fluids.capability.IFluidHandler;
-
-import org.ender_development.swp.utils.PipePriorityMap;
-import org.ender_development.swp.utils.Utils;
 import org.ender_development.swp.blocks.BlockWoodenVariation;
 import org.ender_development.swp.config.SWPConfig;
-
-import java.util.ArrayList;
+import org.ender_development.swp.utils.PipePriorityMap;
+import org.ender_development.swp.utils.Utils;
 
 public class TilePipe extends PersistantSyncableTileEntity implements ITickable, WoodenVariationProvider {
     public static final int PRIORITY_BLOCK = -1000;
     public static final int PRIORITY_PIPE = 0;
-
     private ItemStack cachedBaseBlock;
     private FluidTank tank;
     private EnumFacing lastTransfer;
-
     private final boolean[] from = new boolean[EnumFacing.VALUES.length];
     private boolean extraction;
     private boolean clogged = false;
-
     private boolean syncTank;
     private boolean syncCloggedFlag;
     private boolean syncTransfer;
-
     private int lastRobin;
     private int ticksSinceLastUpdate;
 
@@ -63,9 +60,7 @@ public class TilePipe extends PersistantSyncableTileEntity implements ITickable,
         return tank;
     }
 
-    @Nullable
-    @Override
-    public SPacketUpdateTileEntity getUpdatePacket() {
+    @Nullable public @Override SPacketUpdateTileEntity getUpdatePacket() {
         // minor optimization to avoid sending updates if nothing changed
         if (requiresSync()) {
             NBTTagCompound updateTag = getSyncTag();
@@ -77,18 +72,17 @@ public class TilePipe extends PersistantSyncableTileEntity implements ITickable,
 
     @Override
     public void update() {
-        if (this.getWorld().isRemote) {
+        if (this.getWorld().isRemote || world.isBlockPowered(pos)) {
             return;
         }
 
-        if (this.tank.getFluid() != null && this.tank.getFluid().getFluid().getTemperature() >= 550 && Utils.isBurnable(this.getBaseBlock())) {
+        if (this.tank.getFluid() != null && this.tank.getFluid().getFluid().getTemperature() >= SWPConfig.burnTemperature && Utils.isBurnable(this.getBaseBlock())) {
             this.getWorld().setBlockState(this.getPos(), Blocks.FIRE.getDefaultState());
             return;
         }
 
         ticksSinceLastUpdate++;
         boolean fluidMoved = false;
-
         // Push fluid to connected handlers
         FluidStack passStack = this.tank.drain(SWPConfig.transferRate, false);
         if (passStack != null) {
@@ -136,8 +130,9 @@ public class TilePipe extends PersistantSyncableTileEntity implements ITickable,
                         break;
                     }
                 }
-                if (fluidMoved)
+                if (fluidMoved) {
                     break;
+                }
             }
         }
         // Try to pump fluid from connected handlers
@@ -213,8 +208,9 @@ public class TilePipe extends PersistantSyncableTileEntity implements ITickable,
             return passStack.amount <= 0;
         }
 
-        if (isFrom(facing))
+        if (isFrom(facing)) {
             setFrom(facing, true);
+        }
         return false;
     }
 
@@ -252,12 +248,15 @@ public class TilePipe extends PersistantSyncableTileEntity implements ITickable,
 
     protected NBTTagCompound getSyncTag() {
         NBTTagCompound compound = new NBTTagCompound();
-        if (syncTank)
+        if (syncTank) {
             writeTank(compound);
-        if (syncCloggedFlag)
+        }
+        if (syncCloggedFlag) {
             writeCloggedFlag(compound);
-        if (syncTransfer)
+        }
+        if (syncTransfer) {
             writeLastTransfer(compound);
+        }
         return compound;
     }
 
@@ -267,8 +266,9 @@ public class TilePipe extends PersistantSyncableTileEntity implements ITickable,
         writeCloggedFlag(tag);
         writeLastTransfer(tag);
         writeExtraction(tag);
-        for (EnumFacing facing : EnumFacing.VALUES)
+        for (EnumFacing facing : EnumFacing.VALUES) {
             tag.setBoolean("from" + facing.getIndex(), from[facing.getIndex()]);
+        }
         tag.setInteger("lastRobin", lastRobin);
     }
 
@@ -290,17 +290,23 @@ public class TilePipe extends PersistantSyncableTileEntity implements ITickable,
 
     @Override
     public void readData(@Nonnull NBTTagCompound tag) {
-        if (tag.hasKey("clogged"))
+        if (tag.hasKey("clogged")) {
             clogged = tag.getBoolean("clogged");
-        if (tag.hasKey("tank"))
+        }
+        if (tag.hasKey("tank")) {
             tank.readFromNBT(tag.getCompoundTag("tank"));
-        if (tag.hasKey("lastTransfer"))
+        }
+        if (tag.hasKey("lastTransfer")) {
             lastTransfer = Utils.readNullableFacing(tag.getInteger("lastTransfer"));
-        for (EnumFacing facing : EnumFacing.VALUES)
-            if (tag.hasKey("from" + facing.getIndex()))
+        }
+        for (EnumFacing facing : EnumFacing.VALUES) {
+            if (tag.hasKey("from" + facing.getIndex())) {
                 from[facing.getIndex()] = tag.getBoolean("from" + facing.getIndex());
-        if (tag.hasKey("lastRobin"))
+            }
+        }
+        if (tag.hasKey("lastRobin")) {
             lastRobin = tag.getInteger("lastRobin");
+        }
         if (tag.hasKey("CanExtract")) {
             this.extraction = tag.getBoolean("CanExtract");
         }
@@ -362,10 +368,7 @@ public class TilePipe extends PersistantSyncableTileEntity implements ITickable,
         return capability == CapabilityFluidHandler.FLUID_HANDLER_CAPABILITY;
     }
 
-    @Nullable
-    @Override
-    @SuppressWarnings("unchecked")
-    public <T> T getCapability(@Nonnull Capability<T> capability, @Nullable EnumFacing facing) {
+    @Nullable public <T> @Override T getCapability(@Nonnull Capability<T> capability, @Nullable EnumFacing facing) {
         if (capability == CapabilityFluidHandler.FLUID_HANDLER_CAPABILITY) {
             return (T) this.getTank();
         }

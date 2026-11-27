@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2019-2025 Ender-Development.org
+ * Copyright (c) 2019-2026 Ender-Development.org
  * SPDX-License-Identifier: GPL-3.0-only
  */
 package org.ender_development.swp.config;
@@ -37,6 +37,8 @@ public class SWPConfig {
     @Config.RequiresMcRestart
     @Config.Comment("Default base block for pipes. Format: <mod>:<block>:<meta>")
     public static String defaultBaseBlock = "minecraft:planks";
+    @Config.Comment("At which temperature a fluid is considered too hot to transport by burnable pipes.")
+    public static int burnTemperature = 550;
 
     @Mod.EventBusSubscriber(modid = Tags.MOD_ID)
     public static class ConfigEventHandler {

@@ -49,8 +49,8 @@ output = shields.join("\n");
 [![Gradle](https://img.shields.io/badge/Gradle-9.9.2-blue?logo=gradle&logoColor=02303A&color=02303A)](https://gradle.org/releases/)
 
 
-[![Maven](https://img.shields.io/badge/Maven-org.ender__development%3Asimplewoodenpipes-blue?logo=apachemaven&logoColor=C71A36&color=C71A36)](https://maven.ender-development.org/org/ender_development/simplewoodenpipes/1.8/)
-[![Latest Release](https://img.shields.io/badge/Latest_Release-1.8-blue?logo=semver&logoColor=FFFFFF&color=3F4551)](https://github.com/Ender-Development/simpler-wooden-pipes/releases/tag/1.8)
+[![Maven](https://img.shields.io/badge/Maven-org.ender__development%3Asimplewoodenpipes-blue?logo=apachemaven&logoColor=C71A36&color=C71A36)](https://maven.ender-development.org/org/ender_development/simplewoodenpipes/1.8.0/)
+[![Latest Release](https://img.shields.io/badge/Latest_Release-1.8.0-blue?logo=semver&logoColor=FFFFFF&color=3F4551)](https://github.com/Ender-Development/simpler-wooden-pipes/releases/tag/1.8.0)
 [![License](https://img.shields.io/badge/License-GPL--3.0--only-blue?logo=spdx&color=4398CC)](https://github.com/Ender-Development/simpler-wooden-pipes/blob/master/LICENSE)
 
 > Simpler Wooden Pipes  provides an easy way of transporting Liquids and generating Water.

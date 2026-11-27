@@ -1,3 +1,7 @@
+/*
+ * Copyright (c) 2019-2026 Ender-Development.org
+ * SPDX-License-Identifier: GPL-3.0-only
+ */
 package org.ender_development.swp.blocks;
 
 import java.util.Arrays;
@@ -5,7 +9,6 @@ import java.util.Collections;
 import java.util.List;
 import javax.annotation.Nonnull;
 import javax.annotation.Nullable;
-
 import net.minecraft.block.Block;
 import net.minecraft.block.SoundType;
 import net.minecraft.block.material.MapColor;
@@ -42,7 +45,6 @@ import net.minecraftforge.fluids.FluidStack;
 import net.minecraftforge.fluids.capability.CapabilityFluidHandler;
 import net.minecraftforge.fluids.capability.IFluidHandlerItem;
 import net.minecraftforge.fluids.capability.IFluidTankProperties;
-
 import net.minecraftforge.fml.relauncher.Side;
 import net.minecraftforge.fml.relauncher.SideOnly;
 import org.ender_development.swp.Registry;
@@ -54,16 +56,13 @@ import org.ender_development.swp.proxy.CommonProxy;
 import org.ender_development.swp.tiles.TilePipe;
 
 public class BlockPipe extends BlockWoodenVariation {
-
     private static ItemStack extractionUpgrade;
-
     public static final PropertyBool NORTH = PropertyBool.create("north");
     public static final PropertyBool EAST = PropertyBool.create("east");
     public static final PropertyBool SOUTH = PropertyBool.create("south");
     public static final PropertyBool WEST = PropertyBool.create("west");
     public static final PropertyBool UP = PropertyBool.create("up");
     public static final PropertyBool DOWN = PropertyBool.create("down");
-
     public static final PropertyBool EXTRACTION = PropertyBool.create("extraction");
     public static final PropertyBool EXTRACT_NORTH = PropertyBool.create("extract_north");
     public static final PropertyBool EXTRACT_EAST = PropertyBool.create("extract_east");
@@ -71,9 +70,7 @@ public class BlockPipe extends BlockWoodenVariation {
     public static final PropertyBool EXTRACT_WEST = PropertyBool.create("extract_west");
     public static final PropertyBool EXTRACT_UP = PropertyBool.create("extract_up");
     public static final PropertyBool EXTRACT_DOWN = PropertyBool.create("extract_down");
-
     public static final PropertyBool STRAIGHT = PropertyBool.create("straight");
-
     public static final AxisAlignedBB MIDDLE_BB = new AxisAlignedBB(0.25, 0.25, 0.25, 0.75, 0.75, 0.75);
     public static final AxisAlignedBB NORTH_BB = new AxisAlignedBB(0.3125, 0.3125, 0, 0.6875, 0.6875, 0.25);
     public static final AxisAlignedBB EAST_BB = new AxisAlignedBB(1, 0.3125, 0.3125, 0.75, 0.6875, 0.6875);
@@ -81,7 +78,6 @@ public class BlockPipe extends BlockWoodenVariation {
     public static final AxisAlignedBB WEST_BB = new AxisAlignedBB(0, 0.3125, 0.3125, 0.25, 0.6875, 0.6875);
     public static final AxisAlignedBB UP_BB = new AxisAlignedBB(0.3125, 1, 0.3125, 0.6875, 0.75, 0.6875);
     public static final AxisAlignedBB DOWN_BB = new AxisAlignedBB(0.3125, 0, 0.3125, 0.6875, 0.25, 0.6875);
-
     public static final List<ItemStack> stoneVariants = Collections.unmodifiableList(Arrays.asList(
             new ItemStack(Blocks.STONE, 1, 0),
             new ItemStack(Blocks.STONE, 1, 1),
@@ -96,49 +92,65 @@ public class BlockPipe extends BlockWoodenVariation {
         super("pipe", Material.WOOD, MapColor.WOOD);
         setHardness(1.0F);
         setResistance(2.0F);
-        setDefaultState(getBlockState().getBaseState()
-                .withProperty(NORTH, false)
-                .withProperty(EAST, false)
-                .withProperty(SOUTH, false)
-                .withProperty(WEST, false)
-                .withProperty(UP, false)
-                .withProperty(DOWN, false)
-                .withProperty(EXTRACTION, false)
-                .withProperty(EXTRACT_NORTH, false)
-                .withProperty(EXTRACT_EAST, false)
-                .withProperty(EXTRACT_SOUTH, false)
-                .withProperty(EXTRACT_WEST, false)
-                .withProperty(EXTRACT_UP, false)
-                .withProperty(EXTRACT_DOWN, false)
-                .withProperty(STRAIGHT, false));
+        setDefaultState(getBlockState()
+            .getBaseState()
+            .withProperty(NORTH, false)
+            .withProperty(EAST, false)
+            .withProperty(SOUTH, false)
+            .withProperty(WEST, false)
+            .withProperty(UP, false)
+            .withProperty(DOWN, false)
+            .withProperty(EXTRACTION, false)
+            .withProperty(EXTRACT_NORTH, false)
+            .withProperty(EXTRACT_EAST, false)
+            .withProperty(EXTRACT_SOUTH, false)
+            .withProperty(EXTRACT_WEST, false)
+            .withProperty(EXTRACT_UP, false)
+            .withProperty(EXTRACT_DOWN, false)
+            .withProperty(STRAIGHT, false)
+        );
     }
 
     @Override
     @Deprecated
-    public void addCollisionBoxToList(@Nonnull IBlockState state, @Nonnull World worldIn, @Nonnull BlockPos pos, @Nonnull AxisAlignedBB entityBox, @Nonnull List<AxisAlignedBB> collidingBoxes, @Nullable Entity entityIn, boolean isActualState) {
+    public void addCollisionBoxToList(
+            @Nonnull IBlockState state,
+            @Nonnull World worldIn,
+            @Nonnull BlockPos pos,
+            @Nonnull AxisAlignedBB entityBox,
+            @Nonnull List<AxisAlignedBB> collidingBoxes,
+            @Nullable Entity entityIn,
+            boolean isActualState
+    ) {
         if (!isActualState) {
             state = state.getActualState(worldIn, pos);
         }
 
         Block.addCollisionBoxToList(pos, entityBox, collidingBoxes, MIDDLE_BB);
 
-        if (state.getValue(NORTH))
+        if (state.getValue(NORTH)) {
             Block.addCollisionBoxToList(pos, entityBox, collidingBoxes, NORTH_BB);
+        }
 
-        if (state.getValue(EAST))
+        if (state.getValue(EAST)) {
             Block.addCollisionBoxToList(pos, entityBox, collidingBoxes, EAST_BB);
+        }
 
-        if (state.getValue(SOUTH))
+        if (state.getValue(SOUTH)) {
             Block.addCollisionBoxToList(pos, entityBox, collidingBoxes, SOUTH_BB);
+        }
 
-        if (state.getValue(WEST))
+        if (state.getValue(WEST)) {
             Block.addCollisionBoxToList(pos, entityBox, collidingBoxes, WEST_BB);
+        }
 
-        if (state.getValue(UP))
+        if (state.getValue(UP)) {
             Block.addCollisionBoxToList(pos, entityBox, collidingBoxes, UP_BB);
+        }
 
-        if (state.getValue(DOWN))
+        if (state.getValue(DOWN)) {
             Block.addCollisionBoxToList(pos, entityBox, collidingBoxes, DOWN_BB);
+        }
     }
 
     @Nonnull
@@ -148,29 +160,45 @@ public class BlockPipe extends BlockWoodenVariation {
 
         AxisAlignedBB boundingBox = MIDDLE_BB;
 
-        if (state.getValue(NORTH))
+        if (state.getValue(NORTH)) {
             boundingBox = boundingBox.union(NORTH_BB);
+        }
 
-        if (state.getValue(EAST))
+        if (state.getValue(EAST)) {
             boundingBox = boundingBox.union(EAST_BB);
+        }
 
-        if (state.getValue(SOUTH))
+        if (state.getValue(SOUTH)) {
             boundingBox = boundingBox.union(SOUTH_BB);
+        }
 
-        if (state.getValue(WEST))
+        if (state.getValue(WEST)) {
             boundingBox = boundingBox.union(WEST_BB);
+        }
 
-        if (state.getValue(UP))
+        if (state.getValue(UP)) {
             boundingBox = boundingBox.union(UP_BB);
+        }
 
-        if (state.getValue(DOWN))
+        if (state.getValue(DOWN)) {
             boundingBox = boundingBox.union(DOWN_BB);
+        }
 
         return boundingBox;
     }
 
     @Override
-    public boolean onBlockActivated(World worldIn, @Nonnull BlockPos pos, @Nonnull IBlockState state, @Nonnull EntityPlayer playerIn, @Nonnull EnumHand hand, @Nonnull EnumFacing facing, float hitX, float hitY, float hitZ) {
+    public boolean onBlockActivated(
+            World worldIn,
+            @Nonnull BlockPos pos,
+            @Nonnull IBlockState state,
+            @Nonnull EntityPlayer playerIn,
+            @Nonnull EnumHand hand,
+            @Nonnull EnumFacing facing,
+            float hitX,
+            float hitY,
+            float hitZ
+    ) {
         TilePipe pipe = (TilePipe) worldIn.getTileEntity(pos);
         if (pipe == null) {
             return false;
@@ -197,9 +225,27 @@ public class BlockPipe extends BlockWoodenVariation {
     }
 
     @Override
-    public boolean addLandingEffects(@Nonnull IBlockState state, @Nonnull WorldServer worldObj, @Nonnull BlockPos blockPosition, @Nonnull IBlockState iblockstate, @Nonnull EntityLivingBase entity, int numberOfParticles) {
+    public boolean addLandingEffects(
+            @Nonnull IBlockState state,
+            @Nonnull WorldServer worldObj,
+            @Nonnull BlockPos blockPosition,
+            @Nonnull IBlockState iblockstate,
+            @Nonnull EntityLivingBase entity,
+            int numberOfParticles
+    ) {
         if (worldObj.getBlockState(blockPosition).getBlock() instanceof BlockPipe) {
-            worldObj.spawnParticle(EnumParticleTypes.BLOCK_CRACK, blockPosition.getX(), blockPosition.getY(), blockPosition.getZ(), numberOfParticles, -0.5D, 0.1D, -0.5D, 0.15D, Block.getStateId(getBaseBlockState(worldObj, blockPosition)));
+            worldObj.spawnParticle(
+                    EnumParticleTypes.BLOCK_CRACK,
+                    blockPosition.getX(),
+                    blockPosition.getY(),
+                    blockPosition.getZ(),
+                    numberOfParticles,
+                    -0.5D,
+                    0.1D,
+                    -0.5D,
+                    0.15D,
+                    Block.getStateId(getBaseBlockState(worldObj, blockPosition))
+            );
         }
         return true;
     }
@@ -214,7 +260,16 @@ public class BlockPipe extends BlockWoodenVariation {
             double x = (double) i + world.rand.nextDouble() * (axisalignedbb.maxX - axisalignedbb.minX - 2 * f) + f + axisalignedbb.minX;
             double z = (double) k + world.rand.nextDouble() * (axisalignedbb.maxZ - axisalignedbb.minZ - 2 * f) + f + axisalignedbb.minZ;
 
-            world.spawnParticle(EnumParticleTypes.BLOCK_CRACK, x, entity.getEntityBoundingBox().minY + 0.1D, z, -entity.motionX * 4.0D, 1.5D, -entity.motionZ * 4.0D, Block.getStateId(getBaseBlockState(world, pos)));
+            world.spawnParticle(
+                    EnumParticleTypes.BLOCK_CRACK,
+                    x,
+                    entity.getEntityBoundingBox().minY + 0.1D,
+                    z,
+                    -entity.motionX * 4.0D,
+                    1.5D,
+                    -entity.motionZ * 4.0D,
+                    Block.getStateId(getBaseBlockState(world, pos))
+            );
         }
         return true;
     }
@@ -252,7 +307,11 @@ public class BlockPipe extends BlockWoodenVariation {
                     d0 = (double) i + axisalignedbb.maxX + f;
                     break;
             }
-            manager.addEffect((new DiggingParticle(worldObj, d0, d1, d2, 0.0D, 0.0D, 0.0D, getBaseBlockState(worldObj, target.getBlockPos()))).setBlockPos(target.getBlockPos()).multiplyVelocity(0.2F).multipleParticleScaleBy(0.6F));
+            manager.addEffect((new DiggingParticle(worldObj, d0, d1, d2, 0.0D, 0.0D, 0.0D, getBaseBlockState(worldObj, target.getBlockPos())))
+                .setBlockPos(target.getBlockPos())
+                .multiplyVelocity(0.2F)
+                .multipleParticleScaleBy(0.6F)
+            );
         }
         return true;
     }
@@ -356,9 +415,7 @@ public class BlockPipe extends BlockWoodenVariation {
         return true;
     }
 
-    @Nullable
-    @Override
-    public TileEntity createTileEntity(@Nonnull World world, @Nonnull IBlockState state) {
+    @Nullable public @Override TileEntity createTileEntity(@Nonnull World world, @Nonnull IBlockState state) {
         return new TilePipe();
     }
 
@@ -380,9 +437,11 @@ public class BlockPipe extends BlockWoodenVariation {
     @Nonnull
     @Override
     protected BlockStateContainer createBlockState() {
-        return new ExtendedBlockState(this,
-                new IProperty[]{NORTH, EAST, SOUTH, WEST, UP, DOWN, EXTRACTION, EXTRACT_NORTH, EXTRACT_EAST, EXTRACT_SOUTH, EXTRACT_WEST, EXTRACT_UP, EXTRACT_DOWN, STRAIGHT},
-                new IUnlistedProperty[]{BlockWoodenVariation.TEXTURE});
+        return new ExtendedBlockState(
+                this,
+                new IProperty[] {NORTH, EAST, SOUTH, WEST, UP, DOWN, EXTRACTION, EXTRACT_NORTH, EXTRACT_EAST, EXTRACT_SOUTH, EXTRACT_WEST, EXTRACT_UP, EXTRACT_DOWN, STRAIGHT},
+                new IUnlistedProperty[] {BlockWoodenVariation.TEXTURE}
+        );
     }
 
     public boolean canConnectTo(IBlockAccess world, BlockPos pipePos, EnumFacing direction, boolean excludePipe) {
@@ -401,9 +460,7 @@ public class BlockPipe extends BlockWoodenVariation {
     @Nonnull
     @Override
     public IBlockState getActualState(IBlockState state, @Nonnull IBlockAccess worldIn, @Nonnull BlockPos pos) {
-        TileEntity tileentity = worldIn instanceof ChunkCache
-                ? ((ChunkCache) worldIn).getTileEntity(pos, Chunk.EnumCreateEntityType.CHECK)
-                : worldIn.getTileEntity(pos);
+        TileEntity tileentity = worldIn instanceof ChunkCache ? ((ChunkCache) worldIn).getTileEntity(pos, Chunk.EnumCreateEntityType.CHECK) : worldIn.getTileEntity(pos);
         boolean extraction = tileentity instanceof TilePipe && ((TilePipe) tileentity).isExtractionEnabled();
 
         boolean north = this.canConnectTo(worldIn, pos, EnumFacing.NORTH, false);
@@ -415,20 +472,21 @@ public class BlockPipe extends BlockWoodenVariation {
 
         boolean straight = (north && south && !east && !west && !up && !down) || (east && west && !north && !south && !up && !down) || (up && down && !north && !south && !east && !west);
 
-        return state.withProperty(NORTH, this.canConnectTo(worldIn, pos, EnumFacing.NORTH, false))
-                .withProperty(EAST, this.canConnectTo(worldIn, pos, EnumFacing.EAST, false))
-                .withProperty(SOUTH, this.canConnectTo(worldIn, pos, EnumFacing.SOUTH, false))
-                .withProperty(WEST, this.canConnectTo(worldIn, pos, EnumFacing.WEST, false))
-                .withProperty(UP, this.canConnectTo(worldIn, pos, EnumFacing.UP, false))
-                .withProperty(DOWN, this.canConnectTo(worldIn, pos, EnumFacing.DOWN, false))
-                .withProperty(EXTRACTION, extraction)
-                .withProperty(EXTRACT_NORTH, extraction && this.canConnectTo(worldIn, pos, EnumFacing.NORTH, true))
-                .withProperty(EXTRACT_EAST, extraction && this.canConnectTo(worldIn, pos, EnumFacing.EAST, true))
-                .withProperty(EXTRACT_SOUTH, extraction && this.canConnectTo(worldIn, pos, EnumFacing.SOUTH, true))
-                .withProperty(EXTRACT_WEST, extraction && this.canConnectTo(worldIn, pos, EnumFacing.WEST, true))
-                .withProperty(EXTRACT_UP, extraction && this.canConnectTo(worldIn, pos, EnumFacing.UP, true))
-                .withProperty(EXTRACT_DOWN, extraction && this.canConnectTo(worldIn, pos, EnumFacing.DOWN, true))
-                .withProperty(STRAIGHT, straight);
+        return state
+            .withProperty(NORTH, this.canConnectTo(worldIn, pos, EnumFacing.NORTH, false))
+            .withProperty(EAST, this.canConnectTo(worldIn, pos, EnumFacing.EAST, false))
+            .withProperty(SOUTH, this.canConnectTo(worldIn, pos, EnumFacing.SOUTH, false))
+            .withProperty(WEST, this.canConnectTo(worldIn, pos, EnumFacing.WEST, false))
+            .withProperty(UP, this.canConnectTo(worldIn, pos, EnumFacing.UP, false))
+            .withProperty(DOWN, this.canConnectTo(worldIn, pos, EnumFacing.DOWN, false))
+            .withProperty(EXTRACTION, extraction)
+            .withProperty(EXTRACT_NORTH, extraction && this.canConnectTo(worldIn, pos, EnumFacing.NORTH, true))
+            .withProperty(EXTRACT_EAST, extraction && this.canConnectTo(worldIn, pos, EnumFacing.EAST, true))
+            .withProperty(EXTRACT_SOUTH, extraction && this.canConnectTo(worldIn, pos, EnumFacing.SOUTH, true))
+            .withProperty(EXTRACT_WEST, extraction && this.canConnectTo(worldIn, pos, EnumFacing.WEST, true))
+            .withProperty(EXTRACT_UP, extraction && this.canConnectTo(worldIn, pos, EnumFacing.UP, true))
+            .withProperty(EXTRACT_DOWN, extraction && this.canConnectTo(worldIn, pos, EnumFacing.DOWN, true))
+            .withProperty(STRAIGHT, straight);
     }
 
     public ItemStack getItem(IBlockAccess world, BlockPos pos) {
@@ -501,5 +559,4 @@ public class BlockPipe extends BlockWoodenVariation {
 
         return (stackA.getTagCompound() == null || stackA.getTagCompound().equals(stackB.getTagCompound())) && stackA.areCapsCompatible(stackB);
     }
-
 }
