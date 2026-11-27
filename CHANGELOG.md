@@ -7,6 +7,42 @@ Try to follow the [Common Changelog](https://common-changelog.org/) conventions.
 
 ## [Unreleased]
 
+### Additions
+
+### Changes
+
+### Bugfixes
+
+### Miscellaneous
+
+## [1.9.0] - 2026-11-27
+
+### Additions
+
+- option to disable pump world interaction
+- option to disable water generation via pump
+- option to disable pipe extraction
+- break pipes and pumps when pushed with piston
+- disable pipes and pumps via redstone
+
+### Changes
+
+- reduce redstone particles
+
+### Bugfixes
+
+- revert pump to pipe check
+
+### Miscellaneous
+
+- remove catalyx from repo
+- update buildscripts 2.4.2 -> 2.4.3
+- update CHANGELOG.md format
+- setup auto publishing
+- formatting
+- formatting and header
+- adapt ender-development.org buildscripts
+
 ## [1.8.0]
 
 - rewrote the pipe logic, no more random fluid transfer
@@ -45,3 +81,12 @@ Try to follow the [Common Changelog](https://common-changelog.org/) conventions.
 - Initial fork
 - improved melting mechanic
 - improved config
+
+[Unreleased]: https://github.com/Ender-Development/simpler-wooden-pipes/compare/1.9.0...HEAD
+[1.9.0]: https://github.com/Ender-Development/simpler-wooden-pipes/compare/1.8.0...1.9.0
+[1.8.0]: https://github.com/Ender-Development/simpler-wooden-pipes/compare/1.7.0...1.8.0
+[1.7.0]: https://github.com/Ender-Development/simpler-wooden-pipes/compare/1.6.0...1.7.0
+[1.6.0]: https://github.com/Ender-Development/simpler-wooden-pipes/compare/1.5.0...1.6.0
+[1.5.0]: https://github.com/Ender-Development/simpler-wooden-pipes/compare/1.4.0...1.5.0
+[1.4.0]: https://github.com/Ender-Development/simpler-wooden-pipes/compare/1.3.0...1.4.0
+[1.3.0]: https://github.com/Ender-Development/simpler-wooden-pipes/commits/1.3.0
